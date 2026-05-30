@@ -1,65 +1,42 @@
 # Superior Inventory Manager Enterprise Edition
 
-A robust, full-stack inventory request and management system. Designed with a **Client-Server architecture**, it ensures that database credentials remain secured on the server while providing a modern, high-performance GUI for end-users.
+A robust, full-stack inventory request and management system. Designed with a **Client-Server architecture**, it ensures that database credentials remain secured on the server while providing a modern, high-performance GUI for end-users over a Local Area Network (LAN).
 
-##  System Architecture
+## System Architecture
 
-The application is built on a three-tier architecture to maximize security and performance:
+The application is built on a secure three-tier architecture to maximize data integrity and performance:
 
-1. **Database (MySQL):** The central source of truth for parts, users, and transaction logs.
-2. **Backend (FastAPI):** Hosted on the server (`.252`). It handles password hashing, registration, and role-based validation.
-3. **Frontend (CustomTkinter):** A desktop client installed on workstations that communicates with the API to perform inventory operations.
+1. **Frontend (CustomTkinter):** A modern desktop client installed on workstations that communicates asynchronously with the API to perform inventory operations.
+2. **Backend (FastAPI):** Hosted centrally on the server. It handles business logic, password hashing, MS Teams communication, and role-based validation.
+3. **Database (MySQL):** The central relational source of truth for parts, user credentials, and transaction logs.
 
-## Features
+## ✨ Features
 
-* **Secure Registration & Login:** Password protection using industry-standards.
+* **Secure Authentication:** Password hashing and protection using industry-standard cryptography.
 * **Role-Based Access Control (RBAC):**
-* **Admins:** Manage users and view full transaction logs.
-* **Cage Operators:** Update stock levels and approve/deny requests.
-* **Standard Users:** Submit requests for parts via a virtual "Request Cart."
+    * 👑 **Admins:** Manage system users and view comprehensive audit logs.
+    * 🔧 **Cage Operators:** Update physical stock levels and approve/deny pending requests.
+    * 👤 **Standard Users:** Browse active inventory and submit part requests via a virtual "Request Cart."
+* **Microsoft Teams Integration:** Instant automated notifications sent to target channels for new part requests and critical stock updates via Webhooks.
+* **Audit Logging:** Every stock modification is automatically recorded in a immutable `transaction_history` table for accountability.
 
+## 🛠️ Tech Stack
 
-* **Microsoft Teams Integration:** Instant notifications for new part requests and stock updates via Webhooks.
-* **Audit Logging:** Every stock change is automatically recorded in the `transaction_history` table.
-* **Local Performance:** Optimized for low-latency interactions over a local area network (LAN).
+* **GUI Framework:** CustomTkinter (Modernized Python UI)
+* **API Framework:** FastAPI (Asynchronous High-Performance Python Backend)
+* **Database:** MySQL (Relational Data Storage)
+* **Security & Auth:** Passlib / Cryptography (Secure Hashing)
+* **Packaging:** PyInstaller (Executable bundling for Windows environments)
 
-##  Tech Stack
+---
 
-* **GUI Framework:** CustomTkinter (Modern Python UI)
-* **API Framework:** FastAPI (Asynchronous Python Backend)
-* **Database:** MySQL (Relational Data)
-* **Security:**
-* **Packaging:** PyInstaller (Executable bundling)
-
-##  Deployment & Setup
+## ⚙️ Deployment & Setup
 
 ### 1. Server Configuration
 
-On the server machine (e.g., `ip address`):
+On the server machine:
 
-* Configure the `.env` file with `DB_HOST`, `DB_USER`, `DB_PASSWORD`, and `TEAMS_WEBHOOK_URL`.
-* Run the API server:
+1. Configure a `.env` file in the backend directory containing: `DB_HOST`, `DB_USER`, `DB_PASSWORD`, and `TEAMS_WEBHOOK_URL`.
+2. Start the API application:
 ```bash
 uvicorn main_api:app --host 0.0.0.0 --port 8000
-
-```
-
-
-
-### 2. Desktop Client Bundling
-
-To distribute the application to workstations, package the script into a standalone `.exe`:
-
-```bash
-python -m PyInstaller --noconfirm --onedir --windowed --add-data "registration.py;." --add-data ".env;." --collect-all customtkinter main_app.py
-
-```
-
-### 3. Connection Testing
-
-Use the included utility to verify the client can reach the database before full deployment:
-
-```bash
-python test_connection.py
-
-```
